@@ -1,0 +1,74 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAT/DOG</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(90deg,#667EEA, #764BA2);
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #fff;
+            border: 1px solid black;
+            padding: 30px;
+            width: 350px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+
+        #output {
+            background-color: #cef2ff;
+            border-radius: 10px;
+            border: 1px solid #c7d2fe;
+            padding: 10px;
+            font-size: 20px;
+            color: #1e3a8a;
+            min-height: 30px;
+            word-wrap: break-word;
+            text-align: center;
+            font-weight: bold;
+            line-height: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2 id="heading"></h2>
+        <div id="output"></div>
+    </div>
+    <script>
+        let str = "MAT";
+        document.getElementById("heading").textContent = " String Combination of " + str;
+        function combination(s) {
+            let a = [];
+            for (let i = 0; i < s.length; i++) {
+                let temp = " ";
+                for (let j = i; j < s.length; j++) {
+                    temp += str[j];
+                    a.push(temp);
+                }
+            }
+            return a.join(" , ");
+        }
+        document.getElementById("output").innerHTML = combination(str);
+    </script>
+</body>
+
+</html>

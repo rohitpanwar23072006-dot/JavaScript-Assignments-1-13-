@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My HTML & JavaScript Assignments</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f4f2;
+            color: #26352f;
+            min-height: 100vh;
+            padding: 45px 20px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        header h1 {
+            color: #245b4a;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #718078;
+            font-size: 15px;
+        }
+
+        .assignment-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dce6df;
+            border-radius: 10px;
+            padding: 23px;
+            min-height: 155px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: 0.25s;
+            animation: appear 0.5s ease both;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 9px 22px rgba(35, 82, 66, 0.10);
+        }
+
+        .assignment-number {
+            color: #648779;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            margin-bottom: 13px;
+        }
+
+        .card h2 {
+            color: #2d453b;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .card a {
+            margin-top: auto;
+            text-decoration: none;
+            background: #34745d;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .card a:hover {
+            background: #245b4a;
+        }
+
+        footer {
+            text-align: center;
+            color: #87948d;
+            font-size: 12px;
+            margin-top: 38px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .assignment-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 30px 15px;
+            }
+
+            .assignment-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>My HTML & JavaScript Assignments</h1>
+            <p>A collection of my practical assignments using HTML, CSS and JavaScript.</p>
+        </header>
+
+        <main class="assignment-container" id="assignmentContainer"></main>
+
+        <footer>
+            <p>HTML & JavaScript Assignment Portfolio</p>
+        </footer>
+
+    </div>
+
+    <script>
+
+        const assignments = [
+            {
+                name: "Armstrong Number Finder",
+                file: "Armstrong Number.html"
+            },
+            {
+                name: "Number Patterns",
+                file: "Ass13.html"
+            },
+            {
+                name: "Three Lowest & Highest Numbers",
+                file: "Assign5.html"
+            },
+            {
+                name: "Alphabetical String Sort",
+                file: "assignment6.html"
+            },
+            {
+                name: "Password Strength Checker",
+                file: "ASSIGNMENT7.HTML"
+            },
+            {
+                name: "Style Customizer",
+                file: "assignment8.html"
+            },
+            {
+                name: "Student Details Form",
+                file: "assignment9.html"
+            },
+            {
+                name: "String Combinations",
+                file: "assignment10.html"
+            },
+            {
+                name: "Dynamic Navigation Bar",
+                file: "assignment11.html"
+            },
+            {
+                name: "Mouse Events on Images",
+                file: "ASSIGNMENT12.HTML"
+            },
+            {
+                name: "Password Checker Practice",
+                file: "assignmenttt7.html"
+            },
+            {
+                name: "Chess Board Layout",
+                file: "chess.html"
+            },
+            {
+                name: "Assignment 13",
+                file: "Ass13.html"
+            }
+        ];
+
+        let container = document.getElementById("assignmentContainer");
+
+        assignments.forEach((item, index) => {
+
+            let card = document.createElement("article");
+            card.className = "card";
+            card.style.animationDelay = (index * 0.04) + "s";
+
+            let number = document.createElement("span");
+            number.className = "assignment-number";
+            number.textContent = "ASSIGNMENT " + (index + 1);
+
+            let heading = document.createElement("h2");
+            heading.textContent = item.name;
+
+            let link = document.createElement("a");
+            link.textContent = "Open Assignment";
+            link.href = item.file;
+            link.target = "_blank";
+            link.rel = "noopener";
+
+            card.append(number, heading, link);
+            container.appendChild(card);
+
+        });
+
+    </script>
+
+</body>
+</html>
